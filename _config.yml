@@ -2,3 +2,6 @@ theme: minima
 title: lucas's personal blog
 description: This is where I share cool stuff about my life
 author: lucas
+# 新增：归档页每页 10 篇（jekyll-paginate，GitHub Pages 内置）
+paginate: 10
+paginate_path: "/blog/page/:NUM/"

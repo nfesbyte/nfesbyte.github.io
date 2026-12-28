@@ -1,31 +1,114 @@
 ---
+layout: default
 title: 欢迎来到我的博客!
 ---
 
-# 这里的一切全部都关于我
+<div class="layout">
 
-# 👋 你好，我是一个在代码坑里摸爬滚打的学习者
-目前是一名 CS 专业的研究生，还在努力从“能跑就行”向“优雅代码”进阶。
-### 🔭 我最近在忙...
-* 尝试让算法看懂一些模糊的旧图，虽然目前它大部分时间还在“发愣”。
-* 努力和论文草稿“相爱相杀”，希望能把想表达的意思说清楚。
-### 🌱 我正在学习...
-* 学术论文里那些让人头大的数学公式。
-* 如何成功将大模型跑起来不在报错，保持心态平和不砸键盘。
-* **沟通技巧 101**：正在努力克服“把天聊死”的技能，争取早日成为一个会聊天的人。
-### 👯 协作方向...
-* 如果你有简单又实用的练手项目，或者愿意带带小白，请务必喊我。
-### 🤔 寻求帮助...
-* 关于如何高效读文献而不打瞌睡的秘诀。
-* 面对一堆报错信息时的心理按摩方法。
-### 💬 找我聊天...
-* 各种数码产品、奇怪的软件工具，或者如何压榨旧设备的剩余价值。
-* 聊聊网络折腾心得，或者单纯分享一下你今天遇到的好玩事。
-### ⚡ 趣味小知识 (Fun Fact)
-* 曾经为了修好一个代码bug折腾了几个通宵，我就是享受那种“它终于被解决”的成就感。
-* 虽然专业是敲代码，但我挺喜欢研究文学的，总觉得文字比逻辑更有温度。
+<main>
+  <section class="hero">
+    <div class="avatar">👨‍💻</div>
+    <div>
+      <h1>你好，我是 <span class="hl">lucas</span></h1>
+      <p class="tag">CS 研究生 · 在让算法看懂模糊的旧图 · 从“能跑就行”向“优雅代码”进阶</p>
+      <div class="links">
+        <a href="https://github.com/nfesbyte" target="_blank">GitHub</a>
+        <a href="#">Email</a><!-- TODO: 换成 mailto:你的邮箱 -->
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </div>
+    </div>
+  </section>
 
+  <section class="about">
+    <div class="about-grid">
+      <div class="about-col">
+        <div class="label">最近在忙</div>
+        <ul>
+          <li>让算法看懂模糊的旧图（它还在“发愣”）</li>
+          <li>和论文草稿“相爱相杀”</li>
+        </ul>
+      </div>
+      <div class="about-col">
+        <div class="label">正在学</div>
+        <ul>
+          <li>学术数学公式</li>
+          <li>把大模型跑起来不砸键盘</li>
+          <li>沟通技巧 101</li>
+        </ul>
+      </div>
+      <div class="about-col">
+        <div class="label">随便聊聊</div>
+        <ul>
+          <li>数码产品 / 旧设备续命</li>
+          <li>网络折腾心得</li>
+          <li>带带小白的练手项目</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-foot"><b>⚡</b> 通宵修好一个 bug 的成就感最真实；觉得文字比逻辑更有温度。</div>
+  </section>
 
----
-> “代码没跑通是常态，跑通了那是运气。加油，打工人。”
----
+  <div class="sec-head">
+    <h2>最近的文章</h2>
+    <a class="see-all" href="{{ '/blog.html' | relative_url }}">全部文章 →</a>
+  </div>
+
+  <section class="post-grid">
+    {% for p in site.posts | first: 3 %}
+    <a class="post-card" href="{{ p.url | relative_url }}">
+      {% if p.image %}
+      <div class="cover" style="background-image:url('{{ p.image }}')"></div>
+      {% endif %}
+      <div class="pc-body">
+        <div class="t">{{ p.title }}</div>
+        <div class="meta">
+          <time>{{ p.date | date: "%Y-%m" }}</time>
+          {% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+
+  <p class="home-quote">“代码没跑通是常态，跑通了那是运气。加油，打工人。”</p>
+</main>
+
+<aside class="sidebar">
+  <div class="side-card">
+    <div class="profile">
+      <div class="p-av">👨‍💻</div>
+      <div>
+        <div class="p-name">lucas</div>
+        <div class="p-bio">CS 研一 · 图像修复方向<br>文字比逻辑更有温度</div>
+      </div>
+    </div>
+    <div class="soc">
+      <a href="https://github.com/nfesbyte" target="_blank">GitHub</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="#">Email</a>
+    </div>
+  </div>
+
+  <div class="side-card">
+    <div class="label">标签</div>
+    <div class="tags-cloud">
+      {% for tag in site.tags %}
+      <a class="chip" href="{{ '/blog.html?tag=' | relative_url }}{{ tag | first | url_encode }}">
+        <span>{{ tag | first }}</span><span class="n">×{{ tag | last | size }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="side-card">
+    <div class="label">站点</div>
+    <div class="stats">
+      <div><b>{{ site.posts | size }}</b><span>文章</span></div>
+      <div><b>{{ site.tags | size }}</b><span>标签</span></div>
+      <div><b>∞</b><span>更新中</span></div>
+    </div>
+    <a class="rss" href="{{ '/feed.xml' | relative_url }}">订阅 RSS →</a>
+  </div>
+</aside>
+
+</div>
