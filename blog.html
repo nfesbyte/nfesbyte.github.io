@@ -6,7 +6,8 @@ paginate: true
 <div class="older">
   <div class="label" id="blog-label">全部文章</div>
   <div id="post-rows">
-  {% for post in paginator.posts %}
+  {% assign pposts = paginator.posts | default: site.posts %}
+  {% for post in pposts %}
   <a class="post-row" href="{{ post.url | relative_url }}" data-tags="{{ post.tags | join: ' ' }}">
     <span class="d">{{ post.date | date: "%Y-%m" }}</span>
     <span class="t">{{ post.title }}</span>
