@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>从新建到上线：Hexo 发布一篇博客的完整流程 | lucas's personal blog</title><meta name="author" content="Lucas"><meta name="copyright" content="Lucas"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="前一篇搭好了博客，这一篇解决”平时怎么发文章”。流程就四步：写 → 预览 → 构建 → 发布，熟练之后全程不超过三分钟。文中所有命令都在我现在的博客上跑通过。 一、新建文章12hexo new post &quot;文章标题&quot;        # 完整写法hexo n post &quot;文章标题&quot;          # 日常简写，hexo 每个命令都有缩写  执行完去 sou">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从新建到上线：Hexo 发布一篇博客的完整流程">
+<meta property="og:url" content="https://nfesbyte.github.io/2026/12/30/hexo-publish-post/index.html">
+<meta property="og:site_name" content="lucas&#39;s personal blog">
+<meta property="og:description" content="前一篇搭好了博客，这一篇解决”平时怎么发文章”。流程就四步：写 → 预览 → 构建 → 发布，熟练之后全程不超过三分钟。文中所有命令都在我现在的博客上跑通过。 一、新建文章12hexo new post &quot;文章标题&quot;        # 完整写法hexo n post &quot;文章标题&quot;          # 日常简写，hexo 每个命令都有缩写  执行完去 sou">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nfesbyte.github.io/img/avatar.jpg">
+<meta property="article:published_time" content="2026-12-30T03:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T03:50:00.051Z">
+<meta property="article:author" content="Lucas">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="博客">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://nfesbyte.github.io/img/avatar.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "从新建到上线：Hexo 发布一篇博客的完整流程",
+  "url": "https://nfesbyte.github.io/2026/12/30/hexo-publish-post/",
+  "image": "https://nfesbyte.github.io/img/avatar.jpg",
+  "datePublished": "2026-12-30T03:40:00.000Z",
+  "dateModified": "2026-12-30T03:50:00.051Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lucas",
+      "url": "https://nfesbyte.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://nfesbyte.github.io/2026/12/30/hexo-publish-post/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '从新建到上线：Hexo 发布一篇博客的完整流程',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lucas's personal blog</span></a><a class="nav-page-title" href="/"><span class="site-name">从新建到上线：Hexo 发布一篇博客的完整流程</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">从新建到上线：Hexo 发布一篇博客的完整流程</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-30T03:40:00.000Z" title="发表于 2026-12-30 11:40:00">2026-12-30</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T03:50:00.051Z" title="更新于 2026-12-30 11:50:00">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%85%B3%E4%BA%8EHexo/">关于Hexo</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>前一篇搭好了博客，这一篇解决”平时怎么发文章”。流程就四步：<strong>写 → 预览 → 构建 → 发布</strong>，熟练之后全程不超过三分钟。文中所有命令都在我现在的博客上跑通过。</p>
+<h2 id="一、新建文章"><a href="#一、新建文章" class="headerlink" title="一、新建文章"></a>一、新建文章</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">hexo new post <span class="string">&quot;文章标题&quot;</span>        <span class="comment"># 完整写法</span></span><br><span class="line">hexo n post <span class="string">&quot;文章标题&quot;</span>          <span class="comment"># 日常简写，hexo 每个命令都有缩写</span></span><br></pre></td></tr></table></figure>
+
+<p>执行完去 <code>source/_posts/</code> 看一眼，多了一个新文件（文件名取自标题）。里面长这样：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">文章标题</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-30 11:40:00</span></span><br><span class="line"><span class="attr">tags:</span></span><br><span class="line"><span class="attr">categories:</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<p>两个要点：</p>
+<ul>
+<li><strong>这个模板不是我写的</strong>，是 <code>scaffolds/post.md</code>。想让它每次都带上别的字段（比如 <code>toc: true</code>），改那个文件就行——我改完之后你新建的文章才会长出 <code>categories:</code> 键；</li>
+<li><strong>文件名决定文章 URL</strong>。比如文件名 <code>hexo-publish-post.md</code>，文章地址就是 <code>/2026/12/30/hexo-publish-post/</code>（格式由 <code>_config.yml</code> 的 <code>permalink</code> 控制）。中文文件名也可以用，URL 里会出现中文&#x2F;编码，能访问，只是看着长。</li>
+</ul>
+<h2 id="二、写-front-matter（决定文章出现在哪）"><a href="#二、写-front-matter（决定文章出现在哪）" class="headerlink" title="二、写 front-matter（决定文章出现在哪）"></a>二、写 front-matter（决定文章出现在哪）</h2><p>Markdown 文件最上面 <code>---</code> 包起来的这段叫 <strong>front-matter</strong>，四个字段各管一摊：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+<th>不填的后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>文章标题（标签页、列表、目录里都显示它）</td>
+<td>显示为空</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>归档页按什么时间排</td>
+<td>按文件创建时间，一般不填也行</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>出现在<strong>标签页</strong>、文章页底部标签链接</td>
+<td>标签页里没它</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>出现在<strong>分类页</strong>、侧边栏分类卡片</td>
+<td>分类页里没它</td>
+</tr>
+</tbody></table>
+<p>写法的坑只有一个：列表要么写成”空键名 + 下面缩进两格的 <code>- 项</code>“：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">tags:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">Hexo</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">博客</span></span><br><span class="line"><span class="attr">categories:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">关于Hexo</span></span><br></pre></td></tr></table></figure>
+
+<p>要么写行内 <code>tags: [Hexo, 博客]</code>。千万别写成 <code>tags: Hexo, 博客</code> 这种裸串——YAML 会当成一个字符串，整站标签就变成”Hexo, 博客”了。</p>
+<h2 id="三、写正文"><a href="#三、写正文" class="headerlink" title="三、写正文"></a>三、写正文</h2><p>Markdown 正文之外，有四个和主题相关的实用姿势：</p>
+<ol>
+<li><strong>代码块</strong>：三个反引号 + 语言名（&#96;&#96;&#96;python），butterfly 自带复制按钮和行号，不用额外配置；</li>
+<li><strong>图片</strong>：统一放 <code>source/img/</code>，正文里写 <code>![](/img/xxx.png)</code>。放这里的好处是构建时自动拷进站点，URL 永远有效；放 <code>source/_posts/img/</code> 那种”文章资产文件夹”也行，但路径要写相对地址，容易乱；</li>
+<li><strong>标题自动进目录</strong>：正文里写 <code>## 一级小节</code>，右侧 TOC 自动生成。要不要编号在主题配置里（<code>toc.number</code>）；</li>
+<li><strong>超链接</strong>：<code>[文字](https://...)</code>，butterfly 默认给外链加新标签页打开。</li>
+</ol>
+<h2 id="四、本地预览（写文章的主力环节）"><a href="#四、本地预览（写文章的主力环节）" class="headerlink" title="四、本地预览（写文章的主力环节）"></a>四、本地预览（写文章的主力环节）</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo server                <span class="comment"># 或 npm run server，起在 localhost:4000</span></span><br></pre></td></tr></table></figure>
+
+<p>两个关键行为：</p>
+<ul>
+<li><strong>保存即刷新</strong>：改 Markdown、改 front-matter，保存文件浏览器自动重载，边写边看；</li>
+<li><strong>它只服务、不构建</strong>：<code>hexo s</code> 端出来的是 <code>public/</code> 里已有的东西。如果你之前构建过、之后又改了文件，要先 <code>hexo clean &amp;&amp; hexo generate</code>（或者干脆停掉重来一遍 <code>clean &amp;&amp; build &amp;&amp; server</code>）。</li>
+</ul>
+<p>起服务报 <code>EADDRINUSE</code> 就是一次没关干净的旧进程占着 4000：<code>ss -ltnp | grep 4000</code> 找到 pid 杀掉即可。</p>
+<h2 id="五、构建-发布"><a href="#五、构建-发布" class="headerlink" title="五、构建 + 发布"></a>五、构建 + 发布</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo generate &amp;&amp; hexo deploy      <span class="comment"># 或 npm run build &amp;&amp; npm run deploy</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>generate</code>：把整站重新编译进 <code>public/</code>（你这篇新文章的 HTML、首页列表、标签页、分类页、搜索索引全部更新）；</li>
+<li><code>deploy</code>：把 <code>public/</code> 推到 GitHub 的 <code>gh-pages</code> 分支，<strong>约 1 分钟后</strong>线上生效；</li>
+<li>文章地址：<code>https://你的域名/YYYY/MM/DD/文件名/</code>。</li>
+</ul>
+<p>发布后自查一遍：首页列表有它、标签页有你的新标签、分类页有分类、搜索框能搜到正文——这四个都齐了才算”真的发出去了”。</p>
+<h2 id="六、日常速查"><a href="#六、日常速查" class="headerlink" title="六、日常速查"></a>六、日常速查</h2><table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新建文章</td>
+<td><code>hexo n post &quot;标题&quot;</code></td>
+</tr>
+<tr>
+<td>本地写+看</td>
+<td><code>hexo s</code>（另一个终端随时 <code>hexo g</code> 也行）</td>
+</tr>
+<tr>
+<td>发布</td>
+<td><code>hexo g -d</code></td>
+</tr>
+<tr>
+<td>写草稿（不上线）</td>
+<td><code>hexo n draft &quot;标题&quot;</code>，写完放 <code>_drafts/</code>，发布时用 <code>hexo d 标题</code> 转正</td>
+</tr>
+<tr>
+<td>改了没生效</td>
+<td><code>hexo clean</code> 再来一遍</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><code>hexo g -d</code> 就是 generate + deploy 合并，一条命令从 Markdown 到线上，这是发文章那天你唯一需要敲的命令。</p>
+</blockquote>
+<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p>这篇本身就是这么发的：<code>hexo n post</code> 建文件、填 front-matter（含分类”关于Hexo”）、本地预览改了几版、最后 <code>hexo g -d</code> 推上去的。你现在看到的阅读体验，就是这条流水线的产物。下一篇拆主题配置里的搜索和评论。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://nfesbyte.github.io">Lucas</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://nfesbyte.github.io/2026/12/30/hexo-publish-post/">https://nfesbyte.github.io/2026/12/30/hexo-publish-post/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://nfesbyte.github.io" target="_blank">lucas's personal blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Hexo/">Hexo</a><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/">博客</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/30/hexo-site-branding/" title="从默认模板到个人站点：Hexo Butterfly 门面 5 件套"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">从默认模板到个人站点：Hexo Butterfly 门面 5 件套</div></div><div class="info-2"><div class="info-item-1">这篇把站点的“门面”换成自己的：站点基本信息、浏览器标签页图标、侧边栏头像、首页背景图、作者卡片上的 Follow Me 按钮。全部是“改一两行 → 重新构建”的事，改完 30 秒就能看到效果。 先记住一个地图，这篇涉及的两个配置文件：    要改什么 改哪个文件 配置段    站名 &#x2F; 简介 &#x2F; 作者 _config.yml Site   标签页图标 _config.butterfly.yml favicon   侧边栏头像 _config.butterfly.yml avatar   背景图（横幅） _config.butterfly.yml index_img &#x2F; default_top_img   Follow Me 按钮 _config.butterfly.yml aside.card_author.button    主题相关的都写在根目录的 _config.butterfly.yml，不是 themes/butterfly/ 里的那份——这是 Butterfly 的约定。改了主题自带的文件，升级主题时会被覆盖。  一、站点基本信息：_c...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/29/hexo-what-and-how/" title="十分钟认识 Hexo：从零搭建你的个人博客"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">十分钟认识 Hexo：从零搭建你的个人博客</div></div><div class="info-2"><div class="info-item-1">这是「Hexo 系列」的第一篇。后续会持续更新 Hexo 各种实用小配置，今天这篇先解决两个最基础的问题：Hexo 是什么，以及怎么从零搭一个能上线的博客。全程命令我都验证过，跟着敲就能跑通。 一、Hexo 是什么Hexo 是一个基于 Node.js 的静态站点生成器（Static Site Generator）。它的工作方式是：  你用 Markdown 写文章（纯文本，可进 git 版本管理）； 构建时 Hexo 把 Markdown + 主题模板编译成纯静态的 HTML&#x2F;CSS&#x2F;JS； 这些静态文件丢到任何静态托管（GitHub Pages 最常用）上，网站就能访问了。  “静态”是关键词：网站没有服务端逻辑，访客拿到的是现成的文件——快、安全（没有可攻击的服务端）、托管基本免费。你平时看到的 Hugo 博客、Jekyll 博客都属于这一类，Hexo 只是 Node 生态里最流行的那个，对写 JS 的人最顺手。 二、准备环境只需要一个前置依赖：Node.js ≥ 20.19（Hexo 8 的硬性要求，装 Node 20&#x2F;22&#x2F;24 的...</div></div></div></a><a class="pagination-related" href="/2026/12/30/hexo-site-branding/" title="从默认模板到个人站点：Hexo Butterfly 门面 5 件套"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="info-item-2">从默认模板到个人站点：Hexo Butterfly 门面 5 件套</div></div><div class="info-2"><div class="info-item-1">这篇把站点的“门面”换成自己的：站点基本信息、浏览器标签页图标、侧边栏头像、首页背景图、作者卡片上的 Follow Me 按钮。全部是“改一两行 → 重新构建”的事，改完 30 秒就能看到效果。 先记住一个地图，这篇涉及的两个配置文件：    要改什么 改哪个文件 配置段    站名 &#x2F; 简介 &#x2F; 作者 _config.yml Site   标签页图标 _config.butterfly.yml favicon   侧边栏头像 _config.butterfly.yml avatar   背景图（横幅） _config.butterfly.yml index_img &#x2F; default_top_img   Follow Me 按钮 _config.butterfly.yml aside.card_author.button    主题相关的都写在根目录的 _config.butterfly.yml，不是 themes/butterfly/ 里的那份——这是 Butterfly 的约定。改了主题自带的文件，升级主题时会被覆盖。  一、站点基本信息：_c...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Lucas</div><div class="author-info-description">写给自己看，也欢迎你来</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/nfesbyte"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%96%B0%E5%BB%BA%E6%96%87%E7%AB%A0"><span class="toc-text">一、新建文章</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%86%99-front-matter%EF%BC%88%E5%86%B3%E5%AE%9A%E6%96%87%E7%AB%A0%E5%87%BA%E7%8E%B0%E5%9C%A8%E5%93%AA%EF%BC%89"><span class="toc-text">二、写 front-matter（决定文章出现在哪）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%86%99%E6%AD%A3%E6%96%87"><span class="toc-text">三、写正文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%EF%BC%88%E5%86%99%E6%96%87%E7%AB%A0%E7%9A%84%E4%B8%BB%E5%8A%9B%E7%8E%AF%E8%8A%82%EF%BC%89"><span class="toc-text">四、本地预览（写文章的主力环节）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%9E%84%E5%BB%BA-%E5%8F%91%E5%B8%83"><span class="toc-text">五、构建 + 发布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%97%A5%E5%B8%B8%E9%80%9F%E6%9F%A5"><span class="toc-text">六、日常速查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%B6%E5%B0%BE"><span class="toc-text">收尾</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/30/hexo-publish-post/" title="从新建到上线：Hexo 发布一篇博客的完整流程">从新建到上线：Hexo 发布一篇博客的完整流程</a><time datetime="2026-12-30T03:40:00.000Z" title="发表于 2026-12-30 11:40:00">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/30/hexo-site-branding/" title="从默认模板到个人站点：Hexo Butterfly 门面 5 件套">从默认模板到个人站点：Hexo Butterfly 门面 5 件套</a><time datetime="2026-12-30T01:09:27.000Z" title="发表于 2026-12-30 09:09:27">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/29/hexo-what-and-how/" title="十分钟认识 Hexo：从零搭建你的个人博客">十分钟认识 Hexo：从零搭建你的个人博客</a><time datetime="2026-12-29T13:45:48.000Z" title="发表于 2026-12-29 21:45:48">2026-12-29</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Lucas</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
